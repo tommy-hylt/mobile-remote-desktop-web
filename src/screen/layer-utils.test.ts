@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mapClientToServer } from './layer-utils';
 import type { Transform } from './types';
-import type { Rect } from '../core/types';
+import type { Rect } from './Rect';
 
 describe('screen/layer-utils', () => {
     // container is 0,0 1000x1000

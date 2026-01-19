@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { api } from '../core/api';
+import { screenApi as api } from './api';
 import type { Layer } from './types';
 import { manageLayers } from './layer-utils';
-import type { Rect } from '../core/types';
+import type { Rect } from './Rect';
 
 export function useScreenLayers(
     serverSize: { width: number, height: number }

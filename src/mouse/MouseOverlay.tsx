@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useGesture } from '@use-gesture/react';
-import { api } from '../core/api';
+import { mouseApi as api } from './api';
 import './MouseOverlay.css';
 import { mapClientToServer } from '../screen/layer-utils';
 import type { Transform } from '../screen/types';

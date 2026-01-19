@@ -1,4 +1,4 @@
-import type { Rect } from '../core/types';
+import type { Rect } from './Rect';
 
 export interface Layer {
     id: string;

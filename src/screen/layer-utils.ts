@@ -1,4 +1,5 @@
-import type { Rect, Point } from '../core/types';
+import type { Rect } from './Rect';
+import type { Point } from './Point';
 import type { Layer, Transform } from './types';
 
 export const MAX_LAYERS = 4;

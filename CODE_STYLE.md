@@ -17,3 +17,12 @@ These guidelines reflect the preferred coding style for this project and should 
 ## 3. Readability
 *   Prioritize clarity over brevity.
 *   Keep functions small and focused on a single responsibility.
+
+## 4. File & Folder Structure
+*   **Feature-Based Organization**: Group code by feature (e.g., `screen`, `mouse`) rather than technical role. Avoid generic top-level folders like `core`, `utils`, or `components`.
+*   **No "Core" Modules**: specific types, constants, and logic should reside in their respective feature folders.
+*   **Co-location**: Keep related types (`Point.ts`), constants, and sub-components within the feature folder they belong to.
+
+## 5. Naming & Files
+*   **Meaningful Filenames**: Avoid generic filenames like `constants.ts` or `config.ts`. Use specific names that describe the content (e.g., `server.ts` for server configuration).
+*   **Function-File Match**: The name of the main exported function should match the filename (e.g., `useDebounce` inside `useDebounce.ts`).

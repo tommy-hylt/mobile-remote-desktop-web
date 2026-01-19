@@ -3,8 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { InputOverlay } from './InputOverlay';
 
 // Mock API
-vi.mock('../core/api', () => ({
-    api: {
+vi.mock('./api', () => ({
+    inputApi: {
         getClipboard: vi.fn().mockResolvedValue('mock clipboard'),
         keyPress: vi.fn(),
         setClipboard: vi.fn()

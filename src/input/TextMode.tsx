@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { api } from '../core/api';
+import { inputApi as api } from './api';
 
 interface Props {
     onClose: () => void;

@@ -2,10 +2,10 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useGesture } from '@use-gesture/react';
 import { useScreenLayers } from './useScreenLayers';
 import { LayerRenderer } from './LayerRenderer';
-import { useDebouncedCallback } from '../core/hooks/useDebounce';
+import { useDebounce } from './useDebounce';
 import './ScreenViewer.css';
-import { api } from '../core/api';
-import type { ScreenSize } from '../core/types';
+import { screenApi as api } from './api';
+import type { Size } from './Size';
 
 interface Props {
     onRef: (ref: React.RefObject<HTMLDivElement>) => void;
@@ -14,7 +14,7 @@ interface Props {
 
 export const ScreenViewer: React.FC<Props> = ({ onRef, onTransformChange }) => {
     const containerRef = useRef<HTMLDivElement>(null);
-    const [screenSize, setScreenSize] = useState<ScreenSize>({ width: 0, height: 0 });
+    const [screenSize, setScreenSize] = useState<Size>({ width: 0, height: 0 });
     const [styles, setStyles] = useState({ x: 0, y: 0, scale: 1 });
 
     const { layers, fetchLayer } = useScreenLayers(screenSize);
@@ -42,7 +42,7 @@ export const ScreenViewer: React.FC<Props> = ({ onRef, onTransformChange }) => {
         });
     };
 
-    const triggerFetch = useDebouncedCallback(performFetch, 300);
+    const triggerFetch = useDebounce(performFetch, 300);
 
     const bind = useGesture({
         onDrag: ({ offset: [x, y] }) => {
