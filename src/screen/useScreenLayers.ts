@@ -14,13 +14,13 @@ export function useScreenLayers(
     // Initial Full Screen Load
     useEffect(() => {
         if (serverSize.width > 0) {
-            fetchLayer(null); // Full screen
+            fetchLayer(null);
         }
         return () => { mounted.current = false; };
     }, [serverSize.width]);
 
     const fetchLayer = async (targetArea: Rect | null) => {
-        if (loading) return; // Simple throttle
+        if (loading) return;
         setLoading(true);
 
         try {
@@ -42,12 +42,8 @@ export function useScreenLayers(
                 };
 
                 setLayers(prev => {
-                    // Cleanup old layers logic (revoke URLs) handled by side effect or manually?
-                    // For now, let's just use the utils. 
-                    // Ideally we capture the "to be deleted" ones.
                     const next = manageLayers(prev, newLayer);
 
-                    // Revoke URLs of layers not in 'next'
                     const nextIds = new Set(next.map(l => l.id));
                     prev.forEach(l => {
                         if (!nextIds.has(l.id)) URL.revokeObjectURL(l.blobUrl);

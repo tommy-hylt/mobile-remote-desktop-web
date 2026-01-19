@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { InputOverlay } from './InputOverlay';
-import React from 'react';
 
 // Mock API
 vi.mock('../core/api', () => ({

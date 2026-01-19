@@ -9,7 +9,6 @@ export const TextMode: React.FC<Props> = ({ onClose }) => {
     const [text, setText] = useState('');
 
     const handleSend = async () => {
-        // Send char by char
         for (const char of text) {
             await api.keyPress(char);
         }

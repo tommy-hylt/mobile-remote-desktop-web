@@ -3,7 +3,6 @@ import { useGesture } from '@use-gesture/react';
 import { useScreenLayers } from './useScreenLayers';
 import { LayerRenderer } from './LayerRenderer';
 import { useDebouncedCallback } from '../core/hooks/useDebounce';
-// import { mapClientToServer } from './layer-utils';
 import './ScreenViewer.css';
 import { api } from '../core/api';
 import type { ScreenSize } from '../core/types';
@@ -20,7 +19,6 @@ export const ScreenViewer: React.FC<Props> = ({ onRef, onTransformChange }) => {
 
     const { layers, fetchLayer } = useScreenLayers(screenSize);
 
-    // Initial Screen Size
     useEffect(() => {
         if (containerRef.current) {
             onRef(containerRef as React.RefObject<HTMLDivElement>);
@@ -31,7 +29,6 @@ export const ScreenViewer: React.FC<Props> = ({ onRef, onTransformChange }) => {
     }, []); // eslint-disable-line
 
     const performFetch = () => {
-        // Calculate Visible Area based on styles
         if (!containerRef.current) return;
 
         const { width, height } = containerRef.current.getBoundingClientRect();
@@ -71,14 +68,6 @@ export const ScreenViewer: React.FC<Props> = ({ onRef, onTransformChange }) => {
                 className="screen-world"
                 style={{ transform: `translate3d(${styles.x}px, ${styles.y}px, 0) scale(${styles.scale})` }}
             >
-                {/* Render Layers (Reverse order usually, or by index)
-            We want Newest ON TOP. 
-            layer-utils sorted 0=newest.
-            So we render reversed? No, standard DOM stacking order: last child is on top.
-            We need to manage zIndex or order.
-            Let's reverse the array for rendering so index 0 (newest) is last?
-            Or just use zIndex.
-        */}
                 {layers.map((l, i) => (
                     <LayerRenderer
                         key={l.id}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ScreenViewer } from './screen/ScreenViewer';
 import { MouseOverlay } from './mouse/MouseOverlay';
 import { InputOverlay } from './input/InputOverlay';
