@@ -1,0 +1,16 @@
+.screen-viewer-container {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #111;
+  touch-action: none; /* Critical for gestures */
+}
+
+.screen-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}

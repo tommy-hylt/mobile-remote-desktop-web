@@ -1,0 +1,60 @@
+.input-overlay-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    pointer-events: auto;
+    z-index: 2000;
+}
+
+.input-bubble {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.input-bubble.active {
+    background: cyan;
+    color: black;
+}
+
+.input-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #222;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    gap: 8px;
+    z-index: 2001;
+}
+
+.text-mode textarea {
+    flex: 1;
+    height: 60px;
+}
+
+.key-mode {
+    flex-direction: column;
+}
+
+.modifier-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.key-action-row {
+    display: flex;
+    gap: 5px;
+}
